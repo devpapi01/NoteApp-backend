@@ -13,4 +13,5 @@ public interface ShareRepository extends JpaRepository<Share,Long> {
     Optional<Share>findByNoteIdAndSharedWithUserId(Long noteId,Long ShareUserId);
 
     boolean existsByNoteIdAndSharedWithUserId(Long noteId, Long ShareUserId);
+
 }

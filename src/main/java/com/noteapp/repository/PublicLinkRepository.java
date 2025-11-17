@@ -10,6 +10,7 @@ import java.util.Optional;
 public interface PublicLinkRepository extends JpaRepository<PublicLink,Long> {
     Optional<PublicLink> findByUrlToken(String urlToken);
     Optional<PublicLink> findByNoteId(Long noteId);
+    void deleteByUrlToken(String urlToken);
 
 
 }

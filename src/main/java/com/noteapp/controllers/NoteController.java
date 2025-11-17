@@ -14,5 +14,9 @@ import java.util.List;
 public class NoteController {
     @Autowired
     NoteService noteService;
+    @GetMapping("/all")
+    public String test (){
+        return  "oK";
+    }
 
 }
