@@ -19,5 +19,5 @@ public class NoteDto {
     private Note.Visibility visibility;
     private Instant createdAt;
     private Instant updateAt;
-    private List<String> tags;
+    private List<String> tagslist;
 }
