@@ -13,5 +13,11 @@ public class AuthResponse {
     private String tokenType = "Bearer";
     private UserDto user;
 
+    public AuthResponse(String accessToken, String refreshToken, UserDto user) {
+        this.accessToken = accessToken;
+        this.refreshToken = refreshToken;
+        this.user = user;
+    }
+
 
 }

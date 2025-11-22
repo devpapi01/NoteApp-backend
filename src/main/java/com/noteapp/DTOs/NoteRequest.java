@@ -16,5 +16,5 @@ public class NoteRequest {
     @Size(max = 5000, message= "5000 caractères maximum")
     private String contentMd;
     private Note.Visibility visibility;
-    private List<String> tags;
+    private List<String> tagsList;
 }

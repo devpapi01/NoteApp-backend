@@ -109,8 +109,8 @@ public class NoteServiceImpl implements NoteService {
         note.setTitle(request.getTitle());
         note.setContentMd(request.getContentMd() != null ? request.getContentMd() : "");
         note.setVisibility(request.getVisibility()!=null ? request.getVisibility(): Note.Visibility.PRIVATE);
-        if (request.getTags()!=null && !request.getTags().isEmpty()){
-            List<Tag> tagList = getOrCreateTags(request.getTags());
+        if (request.getTagsList()!=null && !request.getTagsList().isEmpty()){
+            List<Tag> tagList = getOrCreateTags(request.getTagsList());
             note.setTagslist(tagList);
         }
         note=noteRepository.save(note);
@@ -132,8 +132,8 @@ public class NoteServiceImpl implements NoteService {
             note.setVisibility(request.getVisibility());
         }
 
-        if (request.getTags() != null) {
-            List<Tag> tagList = getOrCreateTags(request.getTags());
+        if (request.getTagsList() != null) {
+            List<Tag> tagList = getOrCreateTags(request.getTagsList());
             note.setTagslist(tagList);
         }
         note.setUpdatedAt(Instant.now());

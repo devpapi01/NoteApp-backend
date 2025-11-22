@@ -18,6 +18,6 @@ public class NoteDto {
     private String contentMd;
     private Note.Visibility visibility;
     private Instant createdAt;
-    private Instant updateAt;
+    private Instant updatedAt;
     private List<String> tagslist;
 }
