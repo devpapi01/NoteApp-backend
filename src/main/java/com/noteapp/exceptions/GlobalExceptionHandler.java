@@ -70,8 +70,20 @@ public class GlobalExceptionHandler {
             this.status = status;
             this.message = message;
             this.timestamp = timestamp;
+
         }
 
+        public int getStatus() {
+            return status;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+
+        public Instant getTimestamp() {
+            return timestamp;
+        }
 
     }
 

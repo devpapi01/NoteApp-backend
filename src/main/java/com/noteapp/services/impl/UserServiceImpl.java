@@ -33,7 +33,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public AuthResponse register(AuthRequest request) {
         if (userRepository.existsByEmail(request.getEmail())){
-            throw  new IllegalArgumentException("Email existant");
+            throw  new IllegalArgumentException("Erreur d'inscription");
         }
         User user = new User();
         user.setEmail(request.getEmail());
@@ -66,12 +66,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public AuthResponse refresh(String refreshToken) {
         if (!jwtUtil.isTokenValid(refreshToken) || jwtUtil.isTokenExpired(refreshToken)) {
-            throw new IllegalArgumentException("Invalid or expired refresh token");
+            throw new IllegalArgumentException("Token invalide");
         }
 
         var userId = jwtUtil.extractUserId(refreshToken);
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable"));
 
         String newAccessToken = jwtUtil.generateAccessToken(user.getId(), user.getEmail());
         String newRefreshToken = jwtUtil.generateRefreshToken(user.getId());

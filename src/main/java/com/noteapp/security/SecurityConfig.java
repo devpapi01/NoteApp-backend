@@ -1,5 +1,6 @@
 package com.noteapp.security;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -46,9 +47,11 @@ public class SecurityConfig {
                     cors1.setMaxAge(3600L);
                     return cors1;
                 }))
-                .authorizeHttpRequests(auth->
-                        auth.requestMatchers("/auth/**", "/api/v1/p/**","/swagger-ui/**", "/api-docs/**", "/v3/api-docs/**").permitAll().anyRequest().authenticated()
-                ).addFilterBefore(jwtAuthenticatonFilter, UsernamePasswordAuthenticationFilter.class);
+                .authorizeHttpRequests(auth-> auth
+                        .requestMatchers("/auth/login","/auth/register", "/api/v1/p/**","/swagger-ui/**", "/api-docs/**", "/v3/api-docs/**").permitAll().
+                        anyRequest().authenticated()
+                )
+                .addFilterBefore(jwtAuthenticatonFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
 
     }
@@ -57,4 +60,7 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
+
+
 }

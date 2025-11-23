@@ -15,6 +15,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class JwtAuthenticatonFilter extends OncePerRequestFilter {
@@ -25,9 +26,20 @@ public class JwtAuthenticatonFilter extends OncePerRequestFilter {
         this.jwtUtil = jwtUtil;
     }
 
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.startsWith("/auth/") ||
+                path.startsWith("/swagger-ui") ||
+                path.startsWith("/api-docs") ||
+                path.startsWith("/v3/api-docs");
+    }
+
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
     String authHeader= request.getHeader("Authorization");
+
+
     if(authHeader!=null && authHeader.startsWith("Bearer ")){
         String token = authHeader.substring(7);
         if (jwtUtil.isTokenValid(token) && !jwtUtil.isTokenExpired(token)){
