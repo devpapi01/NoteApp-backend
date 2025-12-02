@@ -48,7 +48,7 @@ public class SecurityConfig {
                     return cors1;
                 }))
                 .authorizeHttpRequests(auth-> auth
-                        .requestMatchers("/auth/login","/auth/register", "/api/v1/p/**","/swagger-ui/**", "/api-docs/**", "/v3/api-docs/**").permitAll().
+                        .requestMatchers("/auth/login","/auth/register", "/api/v1/p/**","/swagger-ui/**", "/api-docs/**", "/v3/api-docs/**","/api/v1/notes/allpl").permitAll().
                         anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticatonFilter, UsernamePasswordAuthenticationFilter.class);

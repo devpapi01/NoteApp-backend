@@ -1,5 +1,7 @@
 package com.noteapp.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,6 +22,8 @@ public class Tag {
 
     @Column(nullable = false)
     private String label;
+
+    @JsonIgnore
 
     @ManyToMany(mappedBy = "tagslist")
     private List<Note> notes = new ArrayList<>();

@@ -14,13 +14,14 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
 
     Page<Note> findByOwnerIdOrderByUpdatedAtDesc(Long owner_id, Pageable pageable);
 
-    @Query("SELECT DISTINCT n FROM Note " +
-            "n LEFT JOIN n.tagslist t WHERE " +
-            "n.ownerId= :ownerId AND " +
-            "(:query IS NULL OR LOWER(n.title) LIKE " +
-            "LOWER(CONCAT('%', :query, '%'))) AND " +
-            "(:visibility IS NULL OR n.visibility = :visibility) AND " +
-            "(:tag IS NULL OR t.label = :tag) " +
+    @Query("SELECT DISTINCT n FROM Note n " +
+            "LEFT JOIN n.tagslist t " +
+            "WHERE n.ownerId = :ownerId " +
+            "AND (:query IS NULL OR :query = '' OR " +
+            "     LOWER(n.title) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+            "     LOWER(n.contentMd) LIKE LOWER(CONCAT('%', :query, '%'))) " +
+            "AND (:visibility IS NULL OR n.visibility = :visibility) " +
+            "AND (:tag IS NULL OR :tag = '' OR t.label = :tag) " +
             "ORDER BY n.updatedAt DESC")
     Page<Note> findByOwnerWithFilters(
             @Param("ownerId") Long ownerId,

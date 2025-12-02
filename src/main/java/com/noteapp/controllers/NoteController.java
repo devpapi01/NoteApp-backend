@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @RestController
@@ -25,7 +26,7 @@ public class NoteController {
     public ResponseEntity<Page<NoteDto>> getNotes(@RequestParam(required = false) String query,
                                                   @RequestParam(required = false) String tag,
                                                   @RequestParam(required = false) String visibility,
-                                                  @RequestParam(defaultValue = "0") int page,
+                                                  @RequestParam(defaultValue = "1") int page,
                                                   @RequestParam(defaultValue = "10") int size,
                                                   HttpServletRequest request){
         Long userId= (Long) request.getAttribute("userId");
@@ -58,6 +59,7 @@ public class NoteController {
 
     @PostMapping("/{id}/share/user")
     public ResponseEntity<Void> shareWithUser(@PathVariable("id") Long id,
+
                                               @Valid @RequestBody ShareRequest shareRequest,
                                               HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
@@ -78,7 +80,21 @@ public class NoteController {
         noteService.deletePublicLink(id,userId);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/allpl")
+    public ResponseEntity<List<String>>getAllpl(){
+        return ResponseEntity.ok(noteService.allpl());
+    }
 
+
+    @GetMapping("/sharedwm")
+    public ResponseEntity<List<NoteDto>> getSharedNotes(HttpServletRequest request) {
+
+        Long userId = (Long) request.getAttribute("userId");
+
+        List<NoteDto> notes = noteService.getSharedNotesForUser(userId);
+
+        return ResponseEntity.ok(notes);
+    }
     @DeleteMapping("/shares/{shareId}")
     public ResponseEntity<Void> deleteShare(@PathVariable("shareId") Long shareId, HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
