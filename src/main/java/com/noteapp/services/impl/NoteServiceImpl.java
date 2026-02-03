@@ -190,8 +190,24 @@ public class NoteServiceImpl implements NoteService {
         }
 
         note.setUpdatedAt(Instant.now());
-        note = noteRepository.save(note);
-        return convertToDTO(note);
+        try {
+            note = noteRepository.save(note);
+            return convertToDTO(note);
+
+        } catch (DataIntegrityViolationException ex) {
+            String rootCauseMessage = ex.getRootCause() != null ? ex.getRootCause().getMessage() : ex.getMessage();
+
+            if (rootCauseMessage != null && rootCauseMessage.contains("too long")) {
+
+                throw new IllegalArgumentException(
+                        "Contenu trop long"
+                );
+            }
+
+
+            throw ex;
+        }
+
     }
 
     @Override

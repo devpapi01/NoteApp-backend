@@ -20,6 +20,7 @@ public class JwtUtil {
     private Long expiration;
 
     @Value("${jwt.refresh-expiration}")
+
     private Long refreshExpiration;
 
     private final SecureDigestAlgorithm<SecretKey, SecretKey> algorithm = Jwts.SIG.HS256;
@@ -56,10 +57,12 @@ public class JwtUtil {
     }
 
     public Long extractUserId(String token){
+
         return Long.parseLong(extractCLaims(token).getSubject()) ;
     }
 
     public String extractEmail(String token){
+
         return extractCLaims(token).get("email", String.class);
     }
 

@@ -19,10 +19,10 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private UserRepository userRepository;
 
-    @Autowired
+   // @Autowired
     private final PasswordEncoder passwordEncoder;
 
-    @Autowired
+//    @Autowired
     private final JwtUtil jwtUtil;
 
     public UserServiceImpl(PasswordEncoder passwordEncoder, JwtUtil jwtUtil) {

@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/notes")
+@CrossOrigin(origins = {"http://localhost", "http://localhost:4200"}, allowCredentials = "true")
 public class NoteController {
     @Autowired
     NoteService noteService;

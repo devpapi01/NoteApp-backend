@@ -23,7 +23,7 @@ import java.util.List;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-    @Autowired
+
     private final JwtAuthenticatonFilter jwtAuthenticatonFilter;
 
     public SecurityConfig(JwtAuthenticatonFilter jwtAuthenticatonFilter) {
@@ -39,17 +39,33 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration cors1 = new CorsConfiguration();
 
-                    cors1.setAllowedOrigins(Collections.singletonList("http://localhost:4200"));
+                    cors1.setAllowedOrigins(Arrays.asList("http://localhost", "http://localhost:4200"));
+
                     cors1.setAllowedMethods(Collections.singletonList("*"));
+
                     cors1.setAllowCredentials(true);
+
                     cors1.setAllowedHeaders(Collections.singletonList("*"));
+
                     cors1.setExposedHeaders(Collections.singletonList("Authorization"));
+
                     cors1.setMaxAge(3600L);
+
                     return cors1;
                 }))
-                .authorizeHttpRequests(auth-> auth
-                        .requestMatchers("/auth/login","/auth/register", "/api/v1/p/**","/swagger-ui/**", "/api-docs/**", "/v3/api-docs/**","/api/v1/notes/allpl").permitAll().
-                        anyRequest().authenticated()
+                .authorizeHttpRequests(auth->
+                        auth
+                        .requestMatchers(
+                                "/auth/login",
+                                "/auth/register",
+                                "/api/v1/p/**",
+                                "/swagger-ui/**",
+                                "/api-docs/**",
+                                "/v3/api-docs/**",
+                                "/api/v1/notes/allpl")
+                                .permitAll()
+                                .anyRequest()
+                                .authenticated()
                 )
                 .addFilterBefore(jwtAuthenticatonFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
