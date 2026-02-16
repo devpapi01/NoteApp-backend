@@ -305,7 +305,7 @@ public class NoteServiceImpl implements NoteService {
         publicLink = publicLinkRepository.save(publicLink);
         if (note.getVisibility() != Note.Visibility.PUBLIC) {
             note.setVisibility(Note.Visibility.PUBLIC);
-//            noteRepository.save(note);
+          noteRepository.save(note);
         }
         return publicLinkDto(publicLink);
     }

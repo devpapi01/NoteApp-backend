@@ -10,12 +10,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 
 @Component
 public class JwtAuthenticatonFilter extends OncePerRequestFilter {
@@ -45,8 +43,8 @@ public class JwtAuthenticatonFilter extends OncePerRequestFilter {
     if(authHeader!=null && authHeader.startsWith("Bearer ")){
         String token = authHeader.substring(7);
         if (jwtUtil.isTokenValid(token) && !jwtUtil.isTokenExpired(token)){
-            Long userId= jwtUtil.extractUserId(token);
             String email = jwtUtil.extractEmail(token);
+            Long userId= jwtUtil.extractUserId(token);
             UsernamePasswordAuthenticationToken authentication=new UsernamePasswordAuthenticationToken(userId, null,new ArrayList<>());
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             request.setAttribute("userId", userId);
